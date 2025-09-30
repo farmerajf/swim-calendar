@@ -6,16 +6,21 @@
 //
 
 import SwiftUI
+import HealthKit
+import Combine
 
 struct ContentView: View {
+    @StateObject private var healthKitManager = HealthKitManager()
+    @State private var currentDate = Date()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            CalendarView(healthKitManager: healthKitManager, currentDate: $currentDate)
+                .navigationTitle("Swim Calendar")
+                .onAppear {
+                    healthKitManager.requestAuthorization()
+                }
         }
-        .padding()
     }
 }
 
