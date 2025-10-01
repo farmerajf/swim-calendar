@@ -17,7 +17,7 @@ struct ContentView: View {
         NavigationView {
             CalendarView(healthKitManager: healthKitManager, currentDate: $currentDate)
                 .navigationTitle("Swim Calendar")
-                .onAppear {
+                .task {
                     healthKitManager.requestAuthorization()
                 }
         }

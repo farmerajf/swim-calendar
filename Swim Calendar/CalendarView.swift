@@ -25,43 +25,61 @@ struct CalendarView: View {
     }()
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(spacing: 20, pinnedViews: []) {
-                        ForEach(monthsToShow, id: \.self) { month in
-                            MonthView(
-                                month: month,
-                                swimWorkoutDates: healthKitManager.swimWorkoutDates,
-                                calendar: calendar,
-                                today: Date()
-                            )
-                            .id(monthID(for: month))
+        ZStack {
+            ZStack(alignment: .bottomLeading) {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(spacing: 20, pinnedViews: []) {
+                            ForEach(monthsToShow, id: \.self) { month in
+                                MonthView(
+                                    month: month,
+                                    swimWorkoutDates: healthKitManager.swimWorkoutDates,
+                                    calendar: calendar,
+                                    today: Date()
+                                )
+                                .id(monthID(for: month))
+                            }
                         }
+                        .padding(.horizontal)
                     }
-                    .padding(.horizontal)
-                }
-                .onAppear {
-                    proxy.scrollTo(monthID(for: Date()), anchor: .top)
-                }
-                .onChange(of: scrollToToday) { _, _ in
-                    withAnimation {
+                    .onAppear {
                         proxy.scrollTo(monthID(for: Date()), anchor: .top)
                     }
+                    .onChange(of: scrollToToday) { _, _ in
+                        withAnimation {
+                            proxy.scrollTo(monthID(for: Date()), anchor: .top)
+                        }
+                    }
                 }
-            }
 
-            Button(action: {
-                scrollToToday.toggle()
-            }) {
-                Text("Today")
-                    .font(.headline)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 10)
+                Button(action: {
+                    scrollToToday.toggle()
+                }) {
+                    Text("Today")
+                        .font(.headline)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
+                }
+                .glassEffect(.regular.interactive())
+                .padding()
             }
-            .glassEffect(.regular.interactive())
-            .padding()
+            .disabled(healthKitManager.isLoading)
+            .blur(radius: healthKitManager.isLoading ? 3 : 0)
+
+            if healthKitManager.isLoading {
+                VStack(spacing: 16) {
+                    ProgressView()
+                        .scaleEffect(1.5)
+                    Text("Loading workouts...")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color(.systemBackground).opacity(0.9))
+                .transition(.opacity)
+            }
         }
+        .animation(.easeInOut(duration: 0.2), value: healthKitManager.isLoading)
     }
 
     private func monthID(for date: Date) -> String {

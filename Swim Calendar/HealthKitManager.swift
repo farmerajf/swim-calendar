@@ -13,10 +13,12 @@ class HealthKitManager: ObservableObject {
     private let healthStore = HKHealthStore()
     @Published var swimWorkoutDates: Set<Date> = []
     @Published var isAuthorized = false
+    @Published var isLoading = true
 
     func requestAuthorization() {
         guard HKHealthStore.isHealthDataAvailable() else {
             print("Health data is not available on this device")
+            isLoading = false
             return
         }
 
@@ -30,12 +32,15 @@ class HealthKitManager: ObservableObject {
                     self?.loadSwimWorkouts()
                 } else {
                     print("HealthKit authorization failed: \(error?.localizedDescription ?? "Unknown error")")
+                    self?.isLoading = false
                 }
             }
         }
     }
 
     func loadSwimWorkouts() {
+        isLoading = true
+
         let workoutType = HKWorkoutType.workoutType()
         let swimmingPredicate = HKQuery.predicateForWorkouts(with: .running)
 
@@ -45,21 +50,28 @@ class HealthKitManager: ObservableObject {
             limit: HKObjectQueryNoLimit,
             sortDescriptors: [NSSortDescriptor(key: "startDate", ascending: false)]
         ) { [weak self] _, samples, error in
-            if let error = error {
-                print("Error fetching swim workouts: \(error.localizedDescription)")
-                return
-            }
-
-            guard let workouts = samples as? [HKWorkout] else {
-                print("No swim workouts found")
-                return
-            }
-
             DispatchQueue.main.async {
+                if let error = error {
+                    print("Error fetching swim workouts: \(error.localizedDescription)")
+                    self?.isLoading = false
+                    return
+                }
+
+                guard let workouts = samples as? [HKWorkout] else {
+                    print("No swim workouts found")
+                    self?.isLoading = false
+                    return
+                }
+
                 let workoutDates = Set(workouts.map { workout in
                     Calendar.current.startOfDay(for: workout.startDate)
                 })
                 self?.swimWorkoutDates = workoutDates
+
+                // Delay hiding loading indicator to allow UI to render
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    self?.isLoading = false
+                }
             }
         }
 
