@@ -42,7 +42,7 @@ class HealthKitManager: ObservableObject {
         isLoading = true
 
         let workoutType = HKWorkoutType.workoutType()
-        let swimmingPredicate = HKQuery.predicateForWorkouts(with: .running)
+        let swimmingPredicate = HKQuery.predicateForWorkouts(with: .swimming)
 
         let query = HKSampleQuery(
             sampleType: workoutType,
