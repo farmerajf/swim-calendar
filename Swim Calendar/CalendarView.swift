@@ -59,7 +59,7 @@ struct CalendarView: View {
                         Text("Today")
                             .font(.headline)
                             .fontWeight(.semibold)
-                            .foregroundColor(.white)
+                            .foregroundColor(.primary)
                             .padding(.horizontal, 20)
                             .padding(.vertical, 10)
                     }
@@ -74,11 +74,11 @@ struct CalendarView: View {
                 VStack(spacing: 16) {
                     ProgressView()
                         .scaleEffect(1.5)
-                        .tint(.white)
+                        .tint(.primary)
                     Text("Loading workouts...")
                         .font(.subheadline)
                         .fontWeight(.semibold)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color.black.opacity(0.5))
@@ -132,7 +132,7 @@ struct MonthView: View {
             Text(dateFormatter.string(from: month))
                 .font(.title2)
                 .fontWeight(.bold)
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
                 .padding(.horizontal)
 
             VStack(spacing: 8) {
@@ -142,7 +142,7 @@ struct MonthView: View {
                         Text(day)
                             .font(.caption)
                             .fontWeight(.semibold)
-                            .foregroundColor(.white.opacity(0.7))
+                            .foregroundColor(.primary.opacity(0.7))
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -173,7 +173,7 @@ struct MonthView: View {
         .padding(.vertical, 16)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color.white.opacity(0.15))
+                .fill(Color.primary.opacity(0.1))
         )
     }
 
@@ -236,13 +236,13 @@ struct DayView: View {
 
             if isToday {
                 Circle()
-                    .stroke(Color.white, lineWidth: 2.5)
+                    .stroke(Color.primary, lineWidth: 2.5)
                     .frame(width: 40, height: 40)
             }
 
             Text(dayFormatter.string(from: date))
                 .font(.system(size: 16, weight: hasSwimWorkout ? .bold : .semibold))
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
         }
         .frame(height: 40)
     }
