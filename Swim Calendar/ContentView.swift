@@ -14,42 +14,10 @@ struct ContentView: View {
     @State private var currentDate = Date()
 
     var body: some View {
-        ZStack(alignment: .top) {
-            CalendarView(healthKitManager: healthKitManager, currentDate: $currentDate)
-                .task {
-                    healthKitManager.requestAuthorization()
-                }
-
-            // Glass navigation bar
-            VStack {
-                Spacer()
-                HStack {
-                    Text("Swim Calendar")
-                        .font(.title)
-                        .fontWeight(.bold)
-                        .foregroundColor(.white)
-                    Spacer()
-                }
-                .padding(.horizontal)
-                .padding(.bottom, 50)
+        CalendarView(healthKitManager: healthKitManager, currentDate: $currentDate)
+            .task {
+                healthKitManager.requestAuthorization()
             }
-            .frame(height: 150)
-            .frame(maxWidth: .infinity)
-            .background(.ultraThinMaterial)
-            .mask(
-                VStack(spacing: 0) {
-                    Rectangle()
-                        .fill(.black)
-                    LinearGradient(
-                        colors: [.black, .black.opacity(0)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                    .frame(height: 40)
-                }
-            )
-            .ignoresSafeArea(edges: .top)
-        }
     }
 }
 

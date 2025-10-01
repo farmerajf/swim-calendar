@@ -41,7 +41,6 @@ struct CalendarView: View {
                             }
                         }
                         .padding(.horizontal)
-                        .padding(.top, 80)
                     }
                     .onAppear {
                         proxy.scrollTo(monthID(for: Date()), anchor: .top)
@@ -64,7 +63,7 @@ struct CalendarView: View {
                             .padding(.horizontal, 20)
                             .padding(.vertical, 10)
                     }
-                    .glassEffect(.regular.tint(.blue.opacity(0.3)).interactive())
+                    .glassEffect(.regular.interactive())
                     .padding()
                 }
             }
@@ -226,12 +225,12 @@ struct DayView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(hasSwimWorkout ? Color.blue.opacity(0.3) : Color.clear)
+                .fill(hasSwimWorkout ? Color.blue.opacity(0.7) : Color.clear)
                 .frame(width: 40, height: 40)
 
             if hasSwimWorkout {
                 Circle()
-                    .stroke(Color.blue.opacity(0.5), lineWidth: 2)
+                    .stroke(Color.blue.opacity(0.9), lineWidth: 2)
                     .frame(width: 44, height: 44)
             }
 
