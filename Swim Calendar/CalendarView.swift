@@ -11,8 +11,13 @@ import Combine
 struct CalendarView: View {
     @ObservedObject var healthKitManager: HealthKitManager
     @Binding var currentDate: Date
+    @State private var scrollToToday = false
 
-    private let calendar = Calendar.current
+    private let calendar: Calendar = {
+        var cal = Calendar.current
+        cal.firstWeekday = 2 // Monday
+        return cal
+    }()
     private let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM yyyy"
@@ -20,21 +25,49 @@ struct CalendarView: View {
     }()
 
     var body: some View {
-        ScrollView {
-            LazyVStack(spacing: 20, pinnedViews: []) {
-                ForEach(monthsToShow, id: \.self) { month in
-                    MonthView(
-                        month: month,
-                        swimWorkoutDates: healthKitManager.swimWorkoutDates,
-                        calendar: calendar
-                    )
+        ZStack(alignment: .bottomLeading) {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(spacing: 20, pinnedViews: []) {
+                        ForEach(monthsToShow, id: \.self) { month in
+                            MonthView(
+                                month: month,
+                                swimWorkoutDates: healthKitManager.swimWorkoutDates,
+                                calendar: calendar,
+                                today: Date()
+                            )
+                            .id(monthID(for: month))
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                .onChange(of: scrollToToday) { _, _ in
+                    withAnimation {
+                        proxy.scrollTo(monthID(for: Date()), anchor: .top)
+                    }
                 }
             }
-            .padding(.horizontal)
+
+            Button(action: {
+                scrollToToday.toggle()
+            }) {
+                Text("Today")
+                    .font(.headline)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(.ultraThinMaterial)
+                    .cornerRadius(20)
+            }
+            .padding()
         }
         .onAppear {
             healthKitManager.loadSwimWorkouts()
         }
+    }
+
+    private func monthID(for date: Date) -> String {
+        let components = calendar.dateComponents([.year, .month], from: date)
+        return "\(components.year ?? 0)-\(components.month ?? 0)"
     }
 
     private var monthsToShow: [Date] {
@@ -57,6 +90,7 @@ struct MonthView: View {
     let month: Date
     let swimWorkoutDates: Set<Date>
     let calendar: Calendar
+    let today: Date
 
     private let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -98,6 +132,7 @@ struct MonthView: View {
                                 DayView(
                                     date: date,
                                     hasSwimWorkout: hasSwimWorkout(for: date),
+                                    isToday: calendar.isDate(date, inSameDayAs: today),
                                     dayFormatter: dayFormatter
                                 )
                                 .frame(maxWidth: .infinity)
@@ -155,6 +190,7 @@ struct MonthView: View {
 struct DayView: View {
     let date: Date
     let hasSwimWorkout: Bool
+    let isToday: Bool
     let dayFormatter: DateFormatter
 
     var body: some View {
@@ -167,6 +203,12 @@ struct DayView: View {
                 Circle()
                     .stroke(Color.blue.opacity(0.3), lineWidth: 2)
                     .frame(width: 44, height: 44)
+            }
+
+            if isToday && !hasSwimWorkout {
+                Circle()
+                    .stroke(Color.gray, lineWidth: 2)
+                    .frame(width: 40, height: 40)
             }
 
             Text(dayFormatter.string(from: date))
