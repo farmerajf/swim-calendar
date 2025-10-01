@@ -41,6 +41,9 @@ struct CalendarView: View {
                     }
                     .padding(.horizontal)
                 }
+                .onAppear {
+                    proxy.scrollTo(monthID(for: Date()), anchor: .top)
+                }
                 .onChange(of: scrollToToday) { _, _ in
                     withAnimation {
                         proxy.scrollTo(monthID(for: Date()), anchor: .top)
