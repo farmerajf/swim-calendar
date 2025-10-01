@@ -60,9 +60,6 @@ struct CalendarView: View {
             }
             .padding()
         }
-        .onAppear {
-            healthKitManager.loadSwimWorkouts()
-        }
     }
 
     private func monthID(for date: Date) -> String {

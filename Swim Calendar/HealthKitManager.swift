@@ -20,9 +20,8 @@ class HealthKitManager: ObservableObject {
             return
         }
 
-        let readTypes: Set<HKObjectType> = [
-            HKWorkoutType.workoutType()
-        ]
+        let workoutType = HKWorkoutType.workoutType()
+        let readTypes: Set<HKObjectType> = [workoutType]
 
         healthStore.requestAuthorization(toShare: [], read: readTypes) { [weak self] success, error in
             DispatchQueue.main.async {
@@ -37,13 +36,8 @@ class HealthKitManager: ObservableObject {
     }
 
     func loadSwimWorkouts() {
-        guard isAuthorized else {
-            print("HealthKit not authorized")
-            return
-        }
-
         let workoutType = HKWorkoutType.workoutType()
-        let swimmingPredicate = HKQuery.predicateForWorkouts(with: .swimming)
+        let swimmingPredicate = HKQuery.predicateForWorkouts(with: .running)
 
         let query = HKSampleQuery(
             sampleType: workoutType,

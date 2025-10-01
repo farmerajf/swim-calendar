@@ -254,7 +254,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Swim Calendar/Swim Calendar.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 62696V9M3X;
+				DEVELOPMENT_TEAM = J6N28AQXMX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "This app needs access to your health data to display swim workouts on the calendar.";
@@ -269,7 +269,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "dev.adamfarmer.test.Swim-Calendar";
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.adamfarmer.work.test.Swim-Calendar";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -289,7 +289,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Swim Calendar/Swim Calendar.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 62696V9M3X;
+				DEVELOPMENT_TEAM = J6N28AQXMX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "This app needs access to your health data to display swim workouts on the calendar.";
@@ -304,7 +304,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "dev.adamfarmer.test.Swim-Calendar";
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.adamfarmer.work.test.Swim-Calendar";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
