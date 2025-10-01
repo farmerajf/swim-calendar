@@ -88,8 +88,8 @@ struct CalendarView: View {
     }
 
     private var monthsToShow: [Date] {
-        let startDate = calendar.date(byAdding: .month, value: -6, to: currentDate) ?? currentDate
-        let endDate = calendar.date(byAdding: .month, value: 6, to: currentDate) ?? currentDate
+        let startDate = calendar.date(byAdding: .month, value: -11, to: currentDate) ?? currentDate
+        let endDate = currentDate
 
         var months: [Date] = []
         var currentMonth = startDate
@@ -222,9 +222,9 @@ struct DayView: View {
                     .frame(width: 44, height: 44)
             }
 
-            if isToday && !hasSwimWorkout {
+            if isToday {
                 Circle()
-                    .stroke(Color.gray, lineWidth: 2)
+                    .stroke(hasSwimWorkout ? Color.white : Color.gray, lineWidth: 2)
                     .frame(width: 40, height: 40)
             }
 
