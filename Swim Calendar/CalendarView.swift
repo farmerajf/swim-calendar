@@ -21,7 +21,7 @@ struct CalendarView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 20) {
+            LazyVStack(spacing: 20, pinnedViews: []) {
                 ForEach(monthsToShow, id: \.self) { month in
                     MonthView(
                         month: month,
@@ -30,7 +30,7 @@ struct CalendarView: View {
                     )
                 }
             }
-            .padding()
+            .padding(.horizontal)
         }
         .onAppear {
             healthKitManager.loadSwimWorkouts()
@@ -77,24 +77,35 @@ struct MonthView: View {
                 .fontWeight(.bold)
                 .padding(.horizontal)
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 8) {
-                ForEach(weekDayHeaders, id: \.self) { day in
-                    Text(day)
-                        .font(.caption)
-                        .fontWeight(.medium)
-                        .foregroundColor(.secondary)
+            VStack(spacing: 8) {
+                // Weekday headers
+                HStack(spacing: 8) {
+                    ForEach(weekDayHeaders, id: \.self) { day in
+                        Text(day)
+                            .font(.caption)
+                            .fontWeight(.medium)
+                            .foregroundColor(.secondary)
+                            .frame(maxWidth: .infinity)
+                    }
                 }
 
-                ForEach(daysInMonth, id: \.self) { date in
-                    if let date = date {
-                        DayView(
-                            date: date,
-                            hasSwimWorkout: hasSwimWorkout(for: date),
-                            dayFormatter: dayFormatter
-                        )
-                    } else {
-                        Text("")
-                            .frame(height: 40)
+                // Days grid
+                ForEach(0..<numberOfWeeks, id: \.self) { weekIndex in
+                    HStack(spacing: 8) {
+                        ForEach(0..<7, id: \.self) { dayIndex in
+                            let index = weekIndex * 7 + dayIndex
+                            if index < daysInMonth.count, let date = daysInMonth[index] {
+                                DayView(
+                                    date: date,
+                                    hasSwimWorkout: hasSwimWorkout(for: date),
+                                    dayFormatter: dayFormatter
+                                )
+                                .frame(maxWidth: .infinity)
+                            } else {
+                                Text("")
+                                    .frame(maxWidth: .infinity, minHeight: 40)
+                            }
+                        }
                     }
                 }
             }
@@ -128,6 +139,10 @@ struct MonthView: View {
         }
 
         return days
+    }
+
+    private var numberOfWeeks: Int {
+        Int(ceil(Double(daysInMonth.count) / 7.0))
     }
 
     private func hasSwimWorkout(for date: Date) -> Bool {
