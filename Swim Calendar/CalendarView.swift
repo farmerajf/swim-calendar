@@ -41,6 +41,7 @@ struct CalendarView: View {
                             }
                         }
                         .padding(.horizontal)
+                        .padding(.top, 80)
                     }
                     .onAppear {
                         proxy.scrollTo(monthID(for: Date()), anchor: .top)
@@ -52,16 +53,20 @@ struct CalendarView: View {
                     }
                 }
 
-                Button(action: {
-                    scrollToToday.toggle()
-                }) {
-                    Text("Today")
-                        .font(.headline)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
+                GlassEffectContainer {
+                    Button(action: {
+                        scrollToToday.toggle()
+                    }) {
+                        Text("Today")
+                            .font(.headline)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 10)
+                    }
+                    .glassEffect(.regular.tint(.blue.opacity(0.3)).interactive())
+                    .padding()
                 }
-                .glassEffect(.regular.interactive())
-                .padding()
             }
             .disabled(healthKitManager.isLoading)
             .blur(radius: healthKitManager.isLoading ? 3 : 0)
@@ -70,12 +75,14 @@ struct CalendarView: View {
                 VStack(spacing: 16) {
                     ProgressView()
                         .scaleEffect(1.5)
+                        .tint(.white)
                     Text("Loading workouts...")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(.systemBackground).opacity(0.9))
+                .background(Color.black.opacity(0.5))
                 .transition(.opacity)
             }
         }
@@ -126,6 +133,7 @@ struct MonthView: View {
             Text(dateFormatter.string(from: month))
                 .font(.title2)
                 .fontWeight(.bold)
+                .foregroundColor(.white)
                 .padding(.horizontal)
 
             VStack(spacing: 8) {
@@ -134,8 +142,8 @@ struct MonthView: View {
                     ForEach(weekDayHeaders, id: \.self) { day in
                         Text(day)
                             .font(.caption)
-                            .fontWeight(.medium)
-                            .foregroundColor(.secondary)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.white.opacity(0.7))
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -163,6 +171,11 @@ struct MonthView: View {
             }
             .padding(.horizontal)
         }
+        .padding(.vertical, 16)
+        .background(
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color.white.opacity(0.15))
+        )
     }
 
     private var weekDayHeaders: [String] {
@@ -213,24 +226,24 @@ struct DayView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(hasSwimWorkout ? Color.blue : Color.clear)
+                .fill(hasSwimWorkout ? Color.blue.opacity(0.3) : Color.clear)
                 .frame(width: 40, height: 40)
 
             if hasSwimWorkout {
                 Circle()
-                    .stroke(Color.blue.opacity(0.3), lineWidth: 2)
+                    .stroke(Color.blue.opacity(0.5), lineWidth: 2)
                     .frame(width: 44, height: 44)
             }
 
             if isToday {
                 Circle()
-                    .stroke(hasSwimWorkout ? Color.white : Color.gray, lineWidth: 2)
+                    .stroke(Color.white, lineWidth: 2.5)
                     .frame(width: 40, height: 40)
             }
 
             Text(dayFormatter.string(from: date))
-                .font(.system(size: 16, weight: hasSwimWorkout ? .bold : .regular))
-                .foregroundColor(hasSwimWorkout ? .white : .primary)
+                .font(.system(size: 16, weight: hasSwimWorkout ? .bold : .semibold))
+                .foregroundColor(.white)
         }
         .frame(height: 40)
     }
