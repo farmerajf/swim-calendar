@@ -73,11 +73,11 @@ struct CalendarView: View {
                             Image(systemName: "plus")
                                 .font(.headline)
                                 .fontWeight(.semibold)
-                                .foregroundColor(.primary)
+                                .foregroundColor(.white)
                                 .padding(.horizontal, 15)
                                 .padding(.vertical, 10)
                         }
-                        .glassEffect(.regular.interactive())
+                        .glassEffect(.regular.tint(.customBlue.opacity(0.8)).interactive())
                     }
                     .padding()
                 }
@@ -243,12 +243,12 @@ struct DayView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(hasSwimWorkout ? Color.blue.opacity(0.7) : Color.clear)
+                .fill(hasSwimWorkout ? Color.customBlue.opacity(0.7) : Color.clear)
                 .frame(width: 40, height: 40)
 
             if hasSwimWorkout {
                 Circle()
-                    .stroke(Color.blue.opacity(0.9), lineWidth: 2)
+                    .stroke(Color.customBlue.opacity(0.9), lineWidth: 2)
                     .frame(width: 44, height: 44)
             }
 
