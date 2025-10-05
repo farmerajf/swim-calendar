@@ -24,8 +24,9 @@ class HealthKitManager: ObservableObject {
 
         let workoutType = HKWorkoutType.workoutType()
         let readTypes: Set<HKObjectType> = [workoutType]
+        let writeTypes: Set<HKSampleType> = [workoutType]
 
-        healthStore.requestAuthorization(toShare: [], read: readTypes) { [weak self] success, error in
+        healthStore.requestAuthorization(toShare: writeTypes, read: readTypes) { [weak self] success, error in
             DispatchQueue.main.async {
                 if success {
                     self?.isAuthorized = true
@@ -76,5 +77,26 @@ class HealthKitManager: ObservableObject {
         }
 
         healthStore.execute(query)
+    }
+
+    func saveWorkout(startTime: Date, duration: TimeInterval) {
+        let endTime = startTime.addingTimeInterval(duration)
+
+        let workout = HKWorkout(
+            activityType: .swimming,
+            start: startTime,
+            end: endTime
+        )
+
+        healthStore.save(workout) { [weak self] success, error in
+            DispatchQueue.main.async {
+                if success {
+                    print("Workout saved successfully")
+                    self?.loadSwimWorkouts()
+                } else {
+                    print("Failed to save workout: \(error?.localizedDescription ?? "Unknown error")")
+                }
+            }
+        }
     }
 }

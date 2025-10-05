@@ -12,6 +12,7 @@ struct CalendarView: View {
     @ObservedObject var healthKitManager: HealthKitManager
     @Binding var currentDate: Date
     @State private var scrollToToday = false
+    @State private var showingAddWorkout = false
 
     private let calendar: Calendar = {
         var cal = Calendar.current
@@ -53,17 +54,31 @@ struct CalendarView: View {
                 }
 
                 GlassEffectContainer {
-                    Button(action: {
-                        scrollToToday.toggle()
-                    }) {
-                        Text("Today")
-                            .font(.headline)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.primary)
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 10)
+                    HStack(spacing: 12) {
+                        Button(action: {
+                            scrollToToday.toggle()
+                        }) {
+                            Text("Today")
+                                .font(.headline)
+                                .fontWeight(.semibold)
+                                .foregroundColor(.primary)
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 10)
+                        }
+                        .glassEffect(.regular.interactive())
+
+                        Button(action: {
+                            showingAddWorkout = true
+                        }) {
+                            Image(systemName: "plus")
+                                .font(.headline)
+                                .fontWeight(.semibold)
+                                .foregroundColor(.primary)
+                                .padding(.horizontal, 15)
+                                .padding(.vertical, 10)
+                        }
+                        .glassEffect(.regular.interactive())
                     }
-                    .glassEffect(.regular.interactive())
                     .padding()
                 }
             }
@@ -86,6 +101,9 @@ struct CalendarView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: healthKitManager.isLoading)
+        .sheet(isPresented: $showingAddWorkout) {
+            AddWorkoutView(healthKitManager: healthKitManager)
+        }
     }
 
     private func monthID(for date: Date) -> String {
